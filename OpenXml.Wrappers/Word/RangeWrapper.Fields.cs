@@ -27,4 +27,26 @@ public partial class RangeWrapper
         }
         InsertRuns(build, true, null);
     }
+
+    //Puts the runs of a field in place of the range, as Fields.Add does in Word (measured): the text of the range, paragraph marks too, goes,
+    //and the field comes where it started, in the formatting of the first character it replaced. A collapsed range gets the field at its end.
+    internal void ReplaceWithFieldRuns(Func<Paragraph, List<Run>> build)
+    {
+        if (Start == End)
+        {
+            InsertFieldRuns(build);
+            return;
+        }
+        RangeWrapper span = this;
+        if (!_isSpan)
+        {
+            StoryMap story = StoryMap.Build(StoryMap.FindRoot(AnchorElement));
+            span = FromMap(story, Start, End);
+        }
+        span.GetScoped(false, out StoryMap map, out int start, out int end);
+        RunProperties formatting = FindFormatting(map, start, end)?.CloneNode(true) as RunProperties;
+        span.Delete();
+        span.Collapse(CollapseDirection.Start);
+        span.InsertRuns(build, true, formatting);
+    }
 }

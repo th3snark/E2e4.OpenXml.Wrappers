@@ -124,10 +124,10 @@ public class FieldWrapperCollection : IEnumerable<FieldWrapper>
     }
 
     /// <summary>
-    /// Adds a field of a known type at the end of the range, as <c>Fields.Add</c> in Word, and returns it. It is marked so that Word updates
+    /// Adds a field of a known type in place of the range (a collapsed range gets it where it is), as <c>Fields.Add</c> in Word, and returns it. It is marked so that Word updates
     /// it when the document is opened.
     /// </summary>
-    /// <param name="range">Where to add the field. The rules are those of <see cref="RangeWrapper.InsertAfter"/>.</param>
+    /// <param name="range">Where to add the field: its text, paragraph marks too, is replaced by the field, which takes the formatting of its first character, as in Word; a collapsed range follows the rules of <see cref="RangeWrapper.InsertAfter"/>.</param>
     /// <param name="type">The type of field.</param>
     /// <param name="text">The rest of the field code (the arguments and switches), or null.</param>
     /// <param name="preserveFormatting">True (as in Word) to add <c>* MERGEFORMAT</c> so that formatting given to the result is kept when the field is updated.</param>
@@ -145,7 +145,7 @@ public class FieldWrapperCollection : IEnumerable<FieldWrapper>
     }
 
     /// <summary>
-    /// Adds a field with the given code, for example <c>PAGE \* MERGEFORMAT</c>, at the end of the range.
+    /// Adds a field with the given code, for example <c>PAGE \* MERGEFORMAT</c>, in place of the range, as the other <c>Add</c> does.
     /// </summary>
     public FieldWrapper Add(RangeWrapper range, string code)
     {
@@ -164,7 +164,7 @@ public class FieldWrapperCollection : IEnumerable<FieldWrapper>
     {
         Guard.ThrowIfNull(range);
         FieldChar begin = new FieldChar() { FieldCharType = FieldCharValues.Begin, Dirty = true };
-        range.InsertFieldRuns(
+        range.ReplaceWithFieldRuns(
             _ => new List<Run>
             {
                 new Run(begin),
