@@ -4,8 +4,13 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.10.1] - 2026-11-30
+
+No change to the library; this release updates the package page on nuget.org.
+
 ### Changed
-- The README (also the package page on nuget.org) is now a short overview with install and quick-start sections; the reference material moved to a user guide in `docs/`.
+- The README (also the package page on nuget.org) is now a short overview with install and quick-start sections; the reference material moved to a user guide in `docs/` (#120).
+- The README has a Support section with links to GitHub Sponsors and Buy Me a Coffee.
 
 ## [1.10.0] - 2026-11-23
 
