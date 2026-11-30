@@ -1,6 +1,10 @@
 # Contributing
 
-Thanks for helping. Before opening a pull request:
+Thanks for helping.
+
+## Building and testing
+
+Building this repository needs the .NET 11 SDK, and running all its tests needs the .NET 10 and .NET 8 runtimes and, on Windows, .NET Framework 4.8. Before opening a pull request:
 
 ```bash
 dotnet build E2e4.OpenXml.Wrappers.slnx
@@ -12,7 +16,21 @@ dotnet format E2e4.OpenXml.Wrappers.slnx --verify-no-changes
 - Follow `.editorconfig` and the conventions in [CLAUDE.md](CLAUDE.md): explicit types, 0-based indexes, a test class named `<Class>Test` for each wrapper.
 - New behaviour needs tests. If it writes new XML, keep the schema element order and make sure the result passes `DocumentIntegrity` and opens in Word. Where Word itself would write the markup, compare with what Word writes: add a scenario to the Word reference harness (`tools/WordReference/README.md`) and regenerate the snapshots on a machine with Word.
 - New examples go in `samples/OpenXml.Wrappers.Samples` and in `Examples.All`; the samples test validates them.
-- Update the README and `CHANGELOG.md` for any change to the public API.
+- Update the user guide in `docs/` and `CHANGELOG.md` for any change to the public API, and the overview in `README.md` (it is also the package page on nuget.org) when a new area is added.
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `OpenXml.Wrappers/Word` | The wrappers, their collections and the internal `OpenXmlExtensions` tree-walking helpers |
+| `OpenXml.Wrappers/Helpers` | Unit conversion helpers |
+| `OpenXml.Wrappers.Test` | xUnit tests and the fixture documents in `TestFiles` |
+| `samples/OpenXml.Wrappers.Samples` | The 21 runnable examples (listed in [docs/examples.md](docs/examples.md)) |
+| `docs` | The user guide, and design notes |
+| `tools/WordReference` | The Word reference harness |
+| `assets` | The icon (`icon.svg`, and `icon.png` used for the NuGet package) |
+
+See [CLAUDE.md](CLAUDE.md) for architecture notes and conventions.
 
 ## Releasing (maintainer only)
 

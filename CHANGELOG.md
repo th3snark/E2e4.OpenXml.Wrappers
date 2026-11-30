@@ -4,6 +4,9 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Changed
+- The README (also the package page on nuget.org) is now a short overview with install and quick-start sections; the reference material moved to a user guide in `docs/`.
+
 ## [1.10.0] - 2026-11-23
 
 ### Added
