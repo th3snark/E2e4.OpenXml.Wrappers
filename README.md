@@ -280,6 +280,10 @@ dotnet format E2e4.OpenXml.Wrappers.slnx --verify-no-changes
 
 See [CLAUDE.md](CLAUDE.md) for architecture notes and conventions.
 
+## Support
+
+The library is free to use. If it is useful to you, you can [sponsor its development on GitHub](https://github.com/sponsors/th3snark) or [buy me a coffee](https://buymeacoffee.com/th3snark); it is a voluntary tip and nothing is given in return.
+
 ## License
 
 [MIT](LICENSE). Copyright © 2026 GitHub: th3snark (E2e4).
