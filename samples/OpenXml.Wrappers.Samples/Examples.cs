@@ -14,7 +14,7 @@ namespace OpenXml.Wrappers.Samples;
 public sealed record Example(string Category, string Name, string FileName, Action<string> Create);
 
 /// <summary>
-/// The list of all the examples, in the order of the README.
+/// The list of all the examples, in the order of docs/examples.md.
 /// </summary>
 public static class Examples
 {

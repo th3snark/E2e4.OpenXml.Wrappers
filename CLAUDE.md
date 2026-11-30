@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Guidance for AI coding assistants working in this repository. For usage, features and the Word-model differences see `README.md`; for contribution rules see `CONTRIBUTING.md`; for release history see `CHANGELOG.md`.
+Guidance for AI coding assistants working in this repository. For usage, features and the Word-model differences see `README.md` (an overview, also the nuget.org package page) and the user guide in `docs/`; for contribution rules see `CONTRIBUTING.md`; for release history see `CHANGELOG.md`.
 
 ## Overview
 
