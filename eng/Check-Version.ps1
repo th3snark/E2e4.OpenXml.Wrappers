@@ -7,29 +7,32 @@
     MSBuild and fails when anything disagrees:
 
     - Version must be a SemVer 2 version (1.2.3 or 1.2.3-preview.1).
-    - AssemblyVersion and FileVersion must be the derived <major>.<minor>.<patch>.0, so nobody pins them by hand again.
+    - AssemblyVersion and FileVersion must be the derived <major>.<minor>.<patch>.0, so nobody pins them by hand.
     - CHANGELOG.md must have a "## [<Version>]" heading, or "## [Unreleased]" while the version is not released yet (with -Tag the version's
       own heading is required).
     - The version must not be lower than the newest release tag.
     - With -Tag: the tag must be <TagPrefix><Version> exactly.
     - With -Package: the .nupkg file name and its nuspec id and version must match.
 
-    Used by .github/workflows/ci.yml and publish.yml; it can be run locally the same way.
+    Used by .github/workflows/ci.yml and publish.yml; it can be run locally the same way. Every E2e4 library on nuget.org has this same
+    script; only the defaults of -Project and -TargetFramework differ.
 
 .EXAMPLE
     pwsh eng/Check-Version.ps1
 .EXAMPLE
     pwsh eng/Check-Version.ps1 -Package artifacts
 .EXAMPLE
-    pwsh eng/Check-Version.ps1 -Tag v1.1.0
+    pwsh eng/Check-Version.ps1 -Tag v1.2.3
 #>
 [CmdletBinding()]
 param(
     # The packed project whose <Version> is checked.
     [string] $Project = 'OpenXml.Wrappers/OpenXml.Wrappers.csproj',
+    # One of the project's target frameworks, which the SDK needs to derive AssemblyVersion and FileVersion.
+    [string] $TargetFramework = 'netstandard2.0',
     # The prefix of this package's release tags.
     [string] $TagPrefix = 'v',
-    # The release tag being published, e.g. v1.1.0.
+    # The release tag being published, e.g. v1.2.3.
     [string] $Tag,
     # A .nupkg file, or a folder that holds exactly one.
     [string] $Package,
@@ -75,7 +78,7 @@ function Compare-SemVer([string] $a, [string] $b) {
 
 try {
     # AssemblyVersion and FileVersion are only set by the SDK's GetAssemblyVersion target, which runs per target framework.
-    $json = & dotnet msbuild $Project -nologo -p:TargetFramework=netstandard2.0 -target:GetAssemblyVersion `
+    $json = & dotnet msbuild $Project -nologo "-p:TargetFramework=$TargetFramework" -target:GetAssemblyVersion `
         -getProperty:Version -getProperty:AssemblyVersion -getProperty:FileVersion -getProperty:PackageId
     if ($LASTEXITCODE -ne 0) { throw "dotnet msbuild failed for $Project`n$json" }
     $properties = ($json | Out-String | ConvertFrom-Json).Properties

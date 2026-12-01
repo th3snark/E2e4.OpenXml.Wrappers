@@ -12,6 +12,7 @@
     <AssemblyTitle>E2e4 OpenXml Wrappers</AssemblyTitle>
     <Description>A Word-object-model-like API (Range, Paragraphs, Tables, Bookmarks, Comments, Fields, Sections, Styles and more) over the Open XML SDK, so that code for .docx files reads like the Word VBA macros it replaces.</Description>
     <PackageTags>openxml;word;wordprocessingml;docx;office;document;vba</PackageTags>
+    <PackageReleaseNotes>See https://github.com/th3snark/E2e4.OpenXml.Wrappers/blob/main/CHANGELOG.md for what changed in each version.</PackageReleaseNotes>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
     <IncludeSymbols>true</IncludeSymbols>
