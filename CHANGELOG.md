@@ -4,8 +4,12 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.10.2] - 2026-12-01
+
+No change to the library; this release updates the package page on nuget.org.
+
 ### Changed
-- The README and the fields guide link to [E2e4.Office.Reflow](https://github.com/th3snark/E2e4.Office.Reflow), which fills in page-number fields and index page numbers through Microsoft Graph.
+- The README and the fields guide link to [E2e4.Office.Reflow](https://github.com/th3snark/E2e4.Office.Reflow) (also [on nuget.org](https://www.nuget.org/packages/E2e4.Office.Reflow)), which fills in page-number fields and index page numbers through Microsoft Graph.
 
 ## [1.10.1] - 2026-11-30
 
