@@ -113,7 +113,7 @@ All the details are in [Differences from the Word object model](docs/differences
 
 ## Related projects
 
-- [E2e4.Office.Reflow](https://github.com/th3snark/E2e4.Office.Reflow) works out what needs the pages laid out, through Microsoft Graph: TOC and `PAGEREF` page numbers, `PAGE` and `SECTIONPAGES`, index page numbers (through `IndexWrapper.Update(Func<RangeWrapper, string>)`), PDF output and Excel recalculation. It uses this library to edit the documents.
+- [E2e4.Office.Reflow](https://github.com/th3snark/E2e4.Office.Reflow) ([NuGet](https://www.nuget.org/packages/E2e4.Office.Reflow)) works out what needs the pages laid out, through Microsoft Graph: TOC and `PAGEREF` page numbers, `PAGE` and `SECTIONPAGES`, index page numbers (through `IndexWrapper.Update(Func<RangeWrapper, string>)`), PDF output and Excel recalculation. It uses this library to edit the documents.
 
 ## Contributing
 
