@@ -93,7 +93,7 @@ using (ApplicationWrapper app = new ApplicationWrapper { UserName = "A. Writer",
 - **Indexes are 0-based**: `Paragraphs[0]` is Word's `Paragraphs(1)`.
 - **Sizes are in points**, as in Word.
 - **A `null` formatting value means "mixed" or "not set"**, and setting `null` removes direct formatting.
-- **There is no layout engine**, so pages and lines are not available and layout fields (`PAGE`, `TOC`) are left for Word to update. Edits are never recorded as tracked changes.
+- **There is no layout engine**, so pages and lines are not available and layout fields (`PAGE`, `TOC`) are left for Word to update ([E2e4.Office.Reflow](https://github.com/th3snark/E2e4.Office.Reflow) can fill them in without Word, through Microsoft Graph). Edits are never recorded as tracked changes.
 - **Unsupported features throw** rather than doing nothing.
 
 All the details are in [Differences from the Word object model](docs/differences-from-word.md).
@@ -110,6 +110,10 @@ All the details are in [Differences from the Word object model](docs/differences
 | [Bookmarks, comments, fields and indexes](docs/bookmarks-comments-fields.md) | Bookmarks, comments, fields, indexes |
 | [Examples](docs/examples.md) | 21 runnable samples, from one object to a whole report |
 | [Changelog](CHANGELOG.md) | Release history |
+
+## Related projects
+
+- [E2e4.Office.Reflow](https://github.com/th3snark/E2e4.Office.Reflow) works out what needs the pages laid out, through Microsoft Graph: TOC and `PAGEREF` page numbers, `PAGE` and `SECTIONPAGES`, index page numbers (through `IndexWrapper.Update(Func<RangeWrapper, string>)`), PDF output and Excel recalculation. It uses this library to edit the documents.
 
 ## Contributing
 
